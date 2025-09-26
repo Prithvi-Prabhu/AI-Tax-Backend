@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";                     // ✅ use import instead of require
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import itrRoutes from "./routes/itrRoutes.js";
 
 dotenv.config({ path: "./config/.env" });
 
@@ -17,6 +18,8 @@ connectDB(process.env.MONGO_URI);
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/itr", itrRoutes);
+
 
 app.get("/", (req, res) => res.send("API running"));
 
